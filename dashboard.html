@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>تسكين - الداشبورد الكامل</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+
+<style>
+:root{
+  --green-700:#0b6623;
+  --muted:#f6f7f8;
+  --card-bg:#ffffff;
+  --danger:#c82333;
+}
+*{box-sizing:border-box;font-family:'Amiri',serif}
+html,body{height:100%;margin:0;background:#fff;color:#222}
+.navbar{position:fixed;top:0;left:0;right:0;height:60px;background:rgba(255,255,255,.98);display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:40;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.navbar .center{font-weight:700;color:var(--green-700);font-size:20px}
+.layout{display:grid;grid-template-columns:320px 1fr;gap:18px;padding: 60px 24px 24px;min-height:calc(100vh - 86px)}
+aside{background:var(--card-bg);border-radius:12px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.04)}
+aside h3{margin:0 0 10px;font-size:18px;color:var(--green-700)}
+.menu{display:flex;flex-direction:column;gap:8px}
+.menu-btn{background:transparent;border:none;text-align:right;padding:10px;border-radius:8px;cursor:pointer;font-size:16px;color:#333;display:block;width:100%}
+.menu-btn:hover{background:var(--muted)}
+.sublist{display:none;flex-direction:column;gap:6px;padding-right:12px;margin-top:6px}
+.sublist .item{padding:8px;border-radius:8px;background:#fbfbfb;border:1px solid #f0f0f0;cursor:pointer}
+.sublist .item:hover{background:#e8f5e9}
+.main{background:var(--card-bg);border-radius:12px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.04);min-height:500px}
+.card{margin-bottom:12px;padding:12px;border-radius:10px;background:var(--card-bg);box-shadow:0 6px 18px rgba(0,0,0,.04)}
+.chart-box{position:relative;height:280px;width:100%;max-width:400px;margin:10px auto}
+.grid-filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.filter-card{background:#f4f7f8;padding:10px 12px;border-radius:8px;min-width:180px;flex:1;text-align:center}
+.filter-card label{display:block;font-weight:700;margin-bottom:6px;color:#333}
+.filter-card select{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;background:white}
+.table-card{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 10px;border:1px solid #e0e0e0;text-align:center;font-size:14px}
+th{background:#f1f7f2;color:#0b6623;font-weight:700}
+tr:hover{background:#fafafa}
+td[data-rank]{cursor:pointer;transition:all 0.2s}
+td[data-rank]:hover{background:#e8f5e9;font-weight:bold}
+.footer{background:#fff;padding:12px 24px;border-top:1px solid #e6e6e6;text-align:center;margin-top:20px}
+.modal{display:none;position:fixed;z-index:200;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,.5)}
+.modal-content{background:#fff;margin:3% auto;padding:20px;width:90%;max-width:900px;border-radius:10px;max-height:85vh;overflow-y:auto}
+.close{color:#aaa;float:left;font-size:28px;font-weight:700;cursor:pointer}
+.close:hover{color:#333}
+.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.form-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
+.btn{background:var(--green-700);color:white;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:15px}
+.btn:hover{background:#094d1a}
+.small-note{font-size:13px;color:#666;margin-top:10px;text-align:center}
+.input{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc}
+.form-section{margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid #eee}
+.form-section h4{margin:0 0 12px 0;color:var(--green-700);font-size:16px}
+
+.dist-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dist-meta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.dist-meta .chip{background:#f1f7f2;padding:8px 12px;border-radius:8px;font-weight:700;color:#0b6623}
+.dist-section-title{font-weight:800;color:var(--danger);font-size:16px;margin-bottom:8px}
+.grid-2cols{display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start}
+.left-panel{min-width:0}
+.right-panel{width:100%}
+.side-list{background:#fbfbfb;padding:10px;border-radius:8px;border:1px solid #eee}
+.side-list h5{margin:0 0 8px 0;color:#333}
+.small-table th{background:#fff;color:#333;font-weight:700}
+.small-table td{text-align:right}
+.checkbox-right{display:flex;justify-content:flex-end;align-items:center}
+.alert-empty{color:var(--danger);font-weight:800}
+
+.employee-table{margin-top:8px;overflow:auto;max-height:240px}
+.employee-table table{font-size:13px}
+.side-list{max-height:240px;overflow:auto}
+
+.controls-inline{display:flex;gap:8px;align-items:center}
+.table-sm th, .table-sm td{font-size:13px;padding:6px 8px}
+.actions-row{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+
+.popup-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-bottom:8px}
+.job-select{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc}
+.notice-muted{color:#666;font-size:13px;margin-bottom:8px}
+
+.back-btn{background:#6c757d;color:white;border:0;padding:8px 16px;border-radius:8px;cursor:pointer;margin-bottom:12px}
+.back-btn:hover{background:#5a6268}
+
+#hrReportsPage #dateFilter,
+#hrReportsPage .filter-card:last-child {
+  display: none;
+}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .grid-2cols{grid-template-columns:1fr}
+  .right-panel{width:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="navbar" style="position:relative;height:60px;display:flex;align-items:center;justify-content:center;">
+  <div class="center" id="welcomeMsg" style="font-weight:700;color:var(--green-700);font-size:18px;">
+    مرحبًا العميد / ضويحي بن وبدان السهلي 
+  </div>
+  <button id="logoutBtn" style="position:absolute;left:18px;background:#e53935;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;">
+    تسجيل الخروج
+  </button>
+</div>
+
+<div style="text-align:center; font-weight:900; color:#1b5e20; font-size:26px; margin-top:5px; margin-bottom:10px;">
+  نظام تسكين
+</div>
+
+<div class="layout">
+  <aside>
+    <h3>القائمة الرئيسية</h3>
+    <div class="menu">
+      <button class="menu-btn" onclick="toggleMenu(0)">شؤون الموظفين ▾</button>
+      <div class="sublist" id="menu0">
+        <div class="item" onclick="openModal()">إضافة موظف جديد</div>
+        <div class="item">تحديث بيانات الموظفين</div>
+        <div class="item">الترقيات والتقييمات</div>
+      </div>
+
+      <button class="menu-btn" onclick="toggleMenu(1)">النقل ▾</button>
+      <div class="sublist" id="menu1">
+        <button class="menu-btn" onclick="toggleMenu(11)" style="padding:8px">طلبات النقل الداخلي ▾</button>
+        <div class="sublist" id="menu11" style="padding-right:20px">
+          <div class="item">قيد الدراسة</div>
+          <div class="item">تمت الموافقة</div>
+          <div class="item">تم التنفيذ</div>
+        </div>
+        
+        <button class="menu-btn" onclick="toggleMenu(12)" style="padding:8px">طلبات النقل الخارجي ▾</button>
+        <div class="sublist" id="menu12" style="padding-right:20px">
+          <div class="item">قيد الدراسة</div>
+          <div class="item">تمت الموافقة</div>
+          <div class="item">تم التنفيذ</div>
+        </div>
+      </div>
+
+      <button class="menu-btn" onclick="toggleMenu(2)">تسكين القوة ▾</button>
+      <div class="sublist" id="menu2">
+        <div class="item" onclick="showDistributionPage()">توزيع القوة البشرية حسب الاحتياج</div>
+        <div class="item">طلبات القوة البشرية حسب الوحدات</div>
+      </div>
+
+      <button class="menu-btn" onclick="toggleMenu(3)">الاستعلام ▾</button>
+      <div class="sublist" id="menu3">
+        <div class="item" onclick="openInquirySearch()">البحث عن موظف</div>
+      </div>
+
+      <button class="menu-btn" onclick="toggleMenu(4)">التقارير والإحصاءات ▾</button>
+      <div class="sublist" id="menu4">
+        <div class="item" onclick="showHRReportsPage()">تقارير القوى البشرية</div>
+        <div class="item">تقارير النقل</div>
+        <div class="item">تقارير الدعم والمساندة</div>
+        <div class="item">تقارير الأداء والانضباط</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    
+    <div id="mainPage">
+    
+
+      <div class="grid-filters card">
+        <div class="filter-card">
+          <label for="entityFilter">الموقع</label>
+          <select id="entityFilter" onchange="renderPieChart()">
+            <option value="all">الكل</option>
+            <option>جوازات المنطقة الشرقية</option>
+            <option>جوازات جسر الملك فهد</option>
+            <option>جوازات مطار الملك فهد</option>
+            <option>جوازات منفذ الرقعي</option>
+            <option>جوازات محافظة الجبيل</option>
+          </select>
+        </div>
+
+        <div class="filter-card">
+          <label for="rankFilter">الرتبة</label>
+          <select id="rankFilter" onchange="renderPieChart()">
+            <option value="all">الكل</option>
+            <option>ملازم</option>
+            <option>ملازم اول</option>
+            <option>نقيب</option>
+            <option>رائد</option>
+            <option>مقدم</option>
+            <option>عقيد</option>
+            <option>عميد</option>
+            <option>لواء</option>
+            <option>جندي</option>
+            <option>جندي اول</option>
+            <option>عريف</option>
+            <option>وكيل رقيب</option>
+            <option>رقيب</option>
+            <option>رقيب اول</option>
+            <option>رئيس رقباء</option>
+            <option>الأولى</option>
+            <option>الثانية</option>
+            <option>الثالثة</option>
+            <option>الرابعة</option>
+            <option>الخامسة</option>
+            <option>السادسة</option>
+            <option>السابعة</option>
+            <option>الثامنة</option>
+            <option>التاسعة</option>
+            <option>العاشرة</option>
+            <option>الحادي عشر</option>
+            <option>الثاني عشر</option>
+            <option>الثالث عشر</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="text-align:center;color:var(--green-700);margin:0 0 15px 0">توزيع القوى البشرية</h3>
+        <div class="chart-box">
+          <canvas id="pieCanvas"></canvas>
+        </div>
+        <div class="small-note">اضغط على أي خلية في الجداول أدناه لتطبيق فلتر الرتبة</div>
+      </div>
+
+      <div class="card table-card">
+       
+
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+          <h4 style="margin:0;color:#333">الضباط</h4>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="background:#e8f5e9;padding:6px 12px;border-radius:6px;font-weight:700;color:#0b6623">القوة</span>
+            <span style="background:#f1f7f2;padding:6px 12px;border-radius:6px;font-weight:700;color:#333">403</span>
+            <span style="background:#e8f5e9;padding:6px 12px;border-radius:6px;font-weight:700;color:#0b6623">الاحتياج</span>
+            <span style="background:#f1f7f2;padding:6px 12px;border-radius:6px;font-weight:700;color:#333">159</span>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>البيان</th>
+              <th>ملازم</th>
+              <th>ملازم اول</th>
+              <th>نقيب</th>
+              <th>رائد</th>
+              <th>مقدم</th>
+              <th>عقيد</th>
+              <th>عميد</th>
+              <th>لواء</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>العدد</td><td data-rank="ملازم" onclick="selectRank('ملازم')">90</td><td data-rank="ملازم اول" onclick="selectRank('ملازم اول')">72</td><td data-rank="نقيب" onclick="selectRank('نقيب')">106</td><td data-rank="رائد" onclick="selectRank('رائد')">68</td><td data-rank="مقدم" onclick="selectRank('مقدم')">32</td><td data-rank="عقيد" onclick="selectRank('عقيد')">27</td><td data-rank="عميد" onclick="selectRank('عميد')">8</td><td data-rank="لواء" onclick="selectRank('لواء')">0</td></tr>
+            <tr><td>الاحتياج</td><td>28</td><td>57</td><td>46</td><td>8</td><td>12</td><td>8</td><td>0</td><td>0</td></tr>
+            <tr><td>الاستحقاق</td><td>90</td><td>67</td><td>40</td><td>2</td><td>9</td><td>27</td><td>8</td><td>0</td></tr>
+            <tr><td>ناقـــل</td><td>1</td><td>0</td><td>4</td><td>2</td><td>5</td><td>0</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+
+        <div style="display:flex;align-items:center;gap:12px;margin-top:20px;margin-bottom:10px;flex-wrap:wrap">
+          <h4 style="margin:0;color:#333">الأفراد</h4>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="background:#e8f5e9;padding:6px 12px;border-radius:6px;font-weight:700;color:#0b6623">القوة</span>
+            <span style="background:#f1f7f2;padding:6px 12px;border-radius:6px;font-weight:700;color:#333">3143</span>
+            <span style="background:#e8f5e9;padding:6px 12px;border-radius:6px;font-weight:700;color:#0b6623">الاحتياج</span>
+            <span style="background:#f1f7f2;padding:6px 12px;border-radius:6px;font-weight:700;color:#333">1116</span>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>البيان</th>
+              <th>جندي</th>
+              <th>جندي اول</th>
+              <th>عريف</th>
+              <th>وكيل رقيب</th>
+              <th>رقيب</th>
+              <th>رقيب اول</th>
+              <th>رئيس رقباء</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>العدد</td><td data-rank="جندي" onclick="selectRank('جندي')">456</td><td data-rank="جندي اول" onclick="selectRank('جندي اول')">379</td><td data-rank="عريف" onclick="selectRank('عريف')">512</td><td data-rank="وكيل رقيب" onclick="selectRank('وكيل رقيب')">430</td><td data-rank="رقيب" onclick="selectRank('رقيب')">327</td><td data-rank="رقيب اول" onclick="selectRank('رقيب اول')">853</td><td data-rank="رئيس رقباء" onclick="selectRank('رئيس رقباء')">186</td></tr>
+            <tr><td>الاحتياج</td><td>320</td><td>432</td><td>212</td><td>0</td><td>54</td><td>98</td><td>0</td></tr>
+            <tr><td>ناقـــل</td><td>90</td><td>100</td><td>75</td><td>39</td><td>20</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+
+        <div style="display:flex;align-items:center;gap:12px;margin-top:20px;margin-bottom:10px;flex-wrap:wrap">
+          <h4 style="margin:0;color:#333">المدنيين</h4>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="background:#e8f5e9;padding:6px 12px;border-radius:6px;font-weight:700;color:#0b6623">القوة</span>
+            <span style="background:#f1f7f2;padding:6px 12px;border-radius:6px;font-weight:700;color:#333">285</span>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>البيان</th>
+              <th>الأولى</th>
+              <th>الثانية</th>
+              <th>الثالثة</th>
+              <th>الرابعة</th>
+              <th>الخامسة</th>
+              <th>السادسة</th>
+              <th>السابعة</th>
+              <th>الثامنة</th>
+              <th>التاسعة</th>
+              <th>العاشرة</th>
+              <th>الحادي عشر</th>
+              <th>الثاني عشر</th>
+              <th>الثالث عشر</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>العدد</td><td data-rank="الأولى" onclick="selectRank('الأولى')">43</td><td data-rank="الثانية" onclick="selectRank('الثانية')">30</td><td data-rank="الثالثة" onclick="selectRank('الثالثة')">0</td><td data-rank="الرابعة" onclick="selectRank('الرابعة')">39</td><td data-rank="الخامسة" onclick="selectRank('الخامسة')">0</td><td data-rank="السادسة" onclick="selectRank('السادسة')">21</td><td data-rank="السابعة" onclick="selectRank('السابعة')">23</td><td data-rank="الثامنة" onclick="selectRank('الثامنة')">79</td><td data-rank="التاسعة" onclick="selectRank('التاسعة')">43</td><td data-rank="العاشرة" onclick="selectRank('العاشرة')">4</td><td data-rank="الحادي عشر" onclick="selectRank('الحادي عشر')">2</td><td data-rank="الثاني عشر" onclick="selectRank('الثاني عشر')">1</td><td data-rank="الثالث عشر" onclick="selectRank('الثالث عشر')">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    
+    <div id="distributionPage" style="display:none">
+      <button class="back-btn" onclick="showMainPage()">← العودة للصفحة الرئيسية</button>
+
+      <div class="page-header">
+        <h1 style="color:var(--green-700);margin:0 0 8px 0">صفحة توزيع القوة البشرية حسب الاحتياج</h1>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <label style="font-weight:700">الموقع</label>
+            <select id="distEntity" class="input" onchange="distFilterChanged()">
+              <option value="all">الكل</option>
+              <option>جوازات المنطقة الشرقية</option>
+              <option>جوازات جسر الملك فهد</option>
+              <option>جوازات مطار الملك فهد</option>
+              <option>جوازات منفذ الرقعي</option>
+              <option>جوازات محافظة الجبيل</option>
+            </select>
+          </div>
+
+          <div style="width:160px">
+            <label style="font-weight:700">الرتبة</label>
+            <select id="distRank" class="input" onchange="distFilterChanged()">
+              <option value="all">الكل</option>
+              <option value="ضباط">ضباط</option>
+              <option value="أفراد">أفراد</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="dist-section-title">الشاغرين</div>
+        <div class="grid-2cols" style="align-items:start">
+          <div class="left-panel">
+            <div class="side-list">
+              <h5 style="margin-top:0;color:#333">الشاغرين</h5>
+              <div style="overflow:auto;max-height:220px">
+                <table class="table-sm" style="width:100%">
+                  <thead>
+                    <tr>
+                      <th>الاسم</th>
+                      <th>الرتبة</th>
+                      <th>الهوية</th>
+                      <th>المؤهل</th>
+                      <th>التخصص</th>
+                    </tr>
+                  </thead>
+                  <tbody id="shagreenTableBody">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-panel">
+            <div class="side-list">
+              <h5 style="margin-top:0;color:#333"><span style="color:var(--danger);font-weight:800">الشاغر الوظيفي</span></h5>
+              <div style="overflow:auto;max-height:220px">
+                <table class="table-sm" style="width:100%">
+                  <thead>
+
+                  </thead>
+                  <tbody id="jobTitleListBody">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;max-width:100%">
+        <div class="dist-section-title">الإدارة</div>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+          <div style="flex:1">
+         
+            <select id="adminRoleSelect" class="input" onchange="adminRoleChanged()">
+              <option value=""> الكل</option>
+              <option>مدير إدارة شؤون العمليات</option>
+              <option>مدير إدارة الموارد البشرية</option>
+              <option>مدير إدارة تقنية المعلومات</option>
+              <option>مدير التموين والمستودعات</option>
+              <option>امر مناوبة</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="employee-table">
+          <table id="adminTable" class="dist-table">
+            <thead>
+              <tr>
+                <th style="width:40px"></th>
+            
+                <th>الرتبة</th>
+                <th>الاسم</th>
+                <th>رقم الهوية</th>
+                <th>المؤهل</th>
+                <th>التخصص</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="dist-section-title">المناوبات</div>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+          <div style="flex:1">
+  
+            <select id="shiftRoleSelect" class="input" onchange="shiftRoleChanged()">
+              <option value=""> الكل</option>
+              <option>رئيس مناوبة أ</option>
+              <option>رئيس مناوبة ب</option>
+              <option>رئيس مناوبة ج</option>
+              <option>رئيس مناوبة د</option>
+              <option>مساعد رئيس مناوبة أ</option>
+              <option>مساعد رئيس مناوبة ب</option>
+              <option>مساعد رئيس مناوبة ج</option>
+              <option>مساعد رئيس مناوبة د</option>
+              <option>مشرف نوبة</option>
+              <option>ضابط عمليات</option>
+              <option>ضابط صالة</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="employee-table">
+          <table id="shiftTable" class="dist-table">
+            <thead>
+              <tr>
+                <th style="width:40px"></th>
+                <th>المسمى الوظيفي</th>
+                <th>الرتبة</th>
+                <th>الاسم</th>
+                <th>رقم الهوية</th>
+                <th>المؤهل</th>
+                <th>التخصص</th>
+              </tr>
+            </thead>
+            <tbody id="shiftTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="actions-row" style="margin-top:14px">
+        <button class="btn" onclick="openEditPopup()">تعديل</button>
+        <button class="btn" onclick="openAddPopup()">إضافة</button>
+        <button class="btn" style="background:#d9534f" onclick="alert('حذف')">حذف</button>
+        <button class="btn" style="background:#6c757d" onclick="alert('عرض الملف')">عرض الملف</button>
+        <button class="btn" style="background:#2196F3" onclick="openEmployeeSearch()">بحث عن موظف</button>
+      </div>
+    </div>
+
+   
+    <div id="hrReportsPage" style="display:none">
+      <button class="back-btn" onclick="showMainPage()">← العودة للصفحة الرئيسية</button>
+
+      <div class="card" style="text-align:center">
+        <h2 style="color:var(--green-700);margin:0 0 8px 0">تقارير القوى البشرية</h2>
+      </div>
+
+      <div class="grid-filters card">
+        <div class="filter-card">
+          <label>الجهة</label>
+          <select id="reportEntityFilter" onchange="updateReportChart()">
+            <option value="all">الكل</option>
+            <option>جوازات جسر الملك فهد</option>
+            <option>جوازات مطار الملك فهد</option>
+            <option>جوازات منفذ الرقعي</option>
+            <option>جوازات المنطقة الشرقية</option>
+          </select>
+        </div>
+
+        <div class="filter-card">
+          <label>الرتبة</label>
+          <select id="reportRankFilter" onchange="updateReportChart()">
+            <option value="all">الكل</option>
+            <option value="officer">ضابط</option>
+            <option value="soldier">فرد</option>
+            <option value="employee">موظف</option>
+          </select>
+        </div>
+
+        <div class="filter-card">
+          <label>التنقلات</label>
+          <select id="reportMoveFilter" onchange="updateReportChart()">
+            <option value="all">الكل</option>
+            <option value="current">الحالي</option>
+            <option value="moved">المنقول</option>
+          </select>
+        </div>
+
+        <div class="filter-card">
+          <label>التاريخ</label>
+          <input type="date" id="reportDateFilter" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;background:white">
+        </div>
+      </div>
+
+      <div class="card" style="min-height:400px">
+        <h3 style="text-align:center;color:var(--green-700);margin:0 0 15px 0">توزيع القوى البشرية</h3>
+        <div style="max-width:400px;margin:0 auto 20px">
+          <canvas id="reportPieChart" style="width:100%;height:300px;"></canvas>
+        </div>
+        <div id="reportEntityList" style="margin-top:20px"></div>
+      </div>
+    </div>
+
+ 
+    <div id="editPopup" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <span class="close" onclick="closeEditPopup()">&times;</span>
+        <h3 style="text-align:center;color:var(--green-700)">تعديل / اختيار المسمى الوظيفي</h3>
+
+        <div style="margin:12px 0">
+          <label style="font-weight:700">المسمى الوظيفي</label>
+          <select id="editJobSelect" class="job-select" onchange="onEditJobChange()">
+            <option value="">-- اختر --</option>
+            <option>مدير إدارة شؤون العمليات</option>
+            <option>مدير إدارة الموارد البشرية</option>
+            <option>مدير إدارة تقنية المعلومات</option>
+            <option>مدير التموين والمستودعات</option>
+            <option>امر مناوبة</option>
+            <option>رئيس مناوبة أ</option>
+            <option>رئيس مناوبة ب</option>
+            <option>رئيس مناوبة ج</option>
+            <option>رئيس مناوبة د</option>
+            <option>مساعد رئيس مناوبة أ</option>
+            <option>مساعد رئيس مناوبة ب</option>
+            <option>مساعد رئيس مناوبة ج</option>
+            <option>مساعد رئيس مناوبة د</option>
+            <option>مشرف نوبة</option>
+            <option>ضابط عمليات</option>
+            <option>ضابط صالة</option>
+          </select>
+        </div>
+
+        <div id="editInteractiveTable" style="margin-top:12px">
+          <table class="dist-table" id="editTable">
+            <thead>
+              <tr>
+                <th>المسمى الوظيفي</th>
+                <th>الرتبة</th>
+                <th>الاسم</th>
+                <th>رقم الهوية</th>
+                <th>المؤهل</th>
+                <th>التخصص</th>
+                <th>المنصب السابق</th>
+              </tr>
+            </thead>
+            <tbody id="editTableBody">
+            </tbody>
+          </table>
+        </div>
+
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn" onclick="applyEditAndClose()">موافق</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="addPopup" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <span class="close" onclick="closeAddPopup()">&times;</span>
+        <h3 style="text-align:center;color:var(--green-700)">إضافة موظف</h3>
+
+        <div style="margin:12px 0">
+          <label style="font-weight:700">حدد موقع الموظف</label>
+          <select id="addSourceSelect" class="job-select">
+            <option value="">-- اختر  --</option>
+            <option value="shagreen">من الشاغرين</option>
+            <option value="admin">من الإدارة</option>
+            <option value="shift">من المناوبات</option>
+          </select>
+        </div>
+
+        <div style="margin-top:8px">
+      
+          <table class="dist-table" id="addTable">
+            <thead>
+              <tr>
+                <th></th>
+                <th>الاسم</th>
+                <th>الرتبة</th>
+                <th>الهوية</th>
+                <th>المؤهل</th>
+                <th>التخصص</th>
+              </tr>
+            </thead>
+            <tbody id="addTableBody">
+            </tbody>
+          </table>
+        </div>
+
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn" onclick="applyAddAndClose()">موافق</button>
+        </div>
+      </div>
+    </div>
+
+   
+    <div id="employeeModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <span class="close" id="closeEmployeeModal" onclick="closeModal()">&times;</span>
+        <h2 style="text-align:center;color:var(--green-700);margin-bottom:20px">إضافة موظف جديد</h2>
+
+        <form id="newEmployeeFullForm" onsubmit="saveEmployee(event)">
+          <div class="form-section">
+            <h4>البيانات الأساسية</h4>
+            <div class="form-grid">
+              <input class="input" placeholder="الاسم الأول *" required>
+              <input class="input" placeholder="اسم الأب *" required>
+              <input class="input" placeholder="اسم الجد *" required>
+              <input class="input" placeholder="اسم العائلة *" required>
+            </div>
+
+            <div class="form-grid">
+              <input class="input" placeholder="First Name">
+              <input class="input" placeholder="Middle Name">
+              <input class="input" placeholder="GrandFather's Name">
+              <input class="input" placeholder="Last Name">
+            </div>
+
+            <div class="form-grid">
+              <input class="input" placeholder="الجنسية">
+              <input class="input" placeholder="تاريخ الميلاد *" type="date" required>
+              <input class="input" placeholder="مكان الميلاد *">
+              <input class="input" placeholder="رقم الهوية *" required>
+            </div>
+
+            <div class="form-grid">
+              <input class="input" placeholder="تاريخ إصدار الهوية" type="date">
+              <select class="input" required>
+                <option disabled selected>النوع *</option>
+                <option>ذكر</option>
+                <option>أنثى</option>
+              </select>
+              <input class="input" placeholder="فصيلة الدم">
+              <input class="input" placeholder="الحالة الإجتماعية">
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4>البيانات الوظيفية</h4>
+            <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr; gap:12px; align-items:center;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <input type="checkbox" id="specialAssign">
+                <label for="specialAssign">تعيين استثنائي</label>
+              </div>
+              <input class="input" placeholder="الحالة">
+              <input class="input" placeholder="الرتبة">
+              <input class="input" placeholder="التخصص العام *">
+            </div>
+
+            <div class="form-grid">
+              <input class="input" placeholder="الرتبة عند التعيين *">
+              <input class="input" placeholder="رقم خطاب / قرار التخرج">
+              <input class="input" placeholder="تاريخ المباشرة *" type="date">
+              <input class="input" placeholder="المنطقة عند التعيين">
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4>المؤهل العلمي</h4>
+            <div class="form-grid">
+              <input class="input" placeholder="المستوى التعليمي *">
+              <input class="input" placeholder="تخصص المؤهل الرئيسي">
+              <input class="input" placeholder="تخصص المؤهل الفرعي">
+              <input class="input" placeholder="سنة التخرج" type="number">
+            </div>
+
+            <div class="form-grid">
+              <input class="input" placeholder="مكان التخرج">
+              <input class="input" placeholder="نسبة التحصيل العلمي">
+              <input class="input" type="file" placeholder="المرفقات">
+              <div></div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4>بيانات الاتصال</h4>
+            <div class="form-grid-2">
+              <input class="input" placeholder="رقم الجوال الخاص">
+              <input class="input" placeholder="البريد الالكتروني">
+            </div>
+          </div>
+
+          <div style="margin-top:20px;text-align:center">
+            <button class="btn" type="submit">حفظ الموظف</button>
+            <button class="btn" type="button" id="cancelEmployee" onclick="closeModal()" style="background:#777;margin-right:10px">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+
+    <div id="employeeSearchPopup" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <span class="close" onclick="closeEmployeeSearch()">&times;</span>
+        <h3 style="text-align:center;color:var(--green-700)">البحث عن موظف</h3>
+
+        <div style="margin:12px 0">
+          <div class="form-grid" style="grid-template-columns:repeat(2,1fr)">
+            <div>
+              <label style="font-weight:700;display:block;margin-bottom:4px">الموقع</label>
+              <select id="searchLocation" class="input">
+                <option value="">-- اختر الموقع --</option>
+                <option>جوازات المنطقة الشرقية</option>
+                <option>جوازات جسر الملك فهد</option>
+                <option>جوازات مطار الملك فهد</option>
+                <option>جوازات منفذ الرقعي</option>
+                <option>جوازات محافظة الجبيل</option>
+              </select>
+            </div>
+            
+            <div>
+              <label style="font-weight:700;display:block;margin-bottom:4px">الرتبة</label>
+              <input id="searchRank" class="input" placeholder="الرتبة">
+            </div>
+          </div>
+
+          <div class="form-grid" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+            <div>
+              <label style="font-weight:700;display:block;margin-bottom:4px">الاسم الأول</label>
+              <input id="searchFirstName" class="input" placeholder="الاسم الأول">
+            </div>
+            
+            <div>
+              <label style="font-weight:700;display:block;margin-bottom:4px">اسم الأب</label>
+              <input id="searchFatherName" class="input" placeholder="اسم الأب">
+            </div>
+            
+            <div>
+              <label style="font-weight:700;display:block;margin-bottom:4px">الاسم الأخير</label>
+              <input id="searchLastName" class="input" placeholder="الاسم الأخير">
+            </div>
+          </div>
+
+          <div class="form-grid" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+            <div>
+              <label style="font-weight:700;display:block;margin-bottom:4px">رقم الهوية</label>
+              <input id="searchId" class="input" placeholder="رقم الهوية">
+            </div>
+            
+            <div>
+              <label style="font-weight:700;display:block;margin-bottom:4px">المؤهل</label>
+              <input id="searchQual" class="input" placeholder="المؤهل">
+            </div>
+            
+            <div>
+              <label style="font-weight:700;display:block;margin-bottom:4px">التخصص</label>
+              <input id="searchSpec" class="input" placeholder="التخصص">
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn" onclick="performEmployeeSearch()">بحث</button>
+        </div>
+      </div>
+    </div>
+
+ 
+    <div id="employeeResultPopup" class="modal" aria-hidden="true">
+      <div class="modal-content" style="max-width:1100px">
+        <span class="close" onclick="closeEmployeeResult()">&times;</span>
+        <h3 style="text-align:center;color:var(--green-700)">نتائج البحث</h3>
+
+        <div id="searchResultTable" style="margin-top:12px;overflow-x:auto">
+      
+        </div>
+
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn" style="background:#6c757d" onclick="viewEmployeeFile()">عرض الملف</button>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="inquirySearchPopup" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <span class="close" onclick="closeInquirySearch()">&times;</span>
+        <h3 style="text-align:center;color:var(--green-700)">البحث عن موظف - الاستعلام</h3>
+
+        <div style="margin:20px 0">
+          <div style="margin-bottom:12px">
+            <label style="font-weight:700;display:block;margin-bottom:4px">الاسم</label>
+            <input id="inquiryName" class="input" placeholder="ادخل الاسم">
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label style="font-weight:700;display:block;margin-bottom:4px">الرتبة</label>
+            <input id="inquiryRank" class="input" placeholder="ادخل الرتبة">
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label style="font-weight:700;display:block;margin-bottom:4px">رقم الهوية</label>
+            <input id="inquiryId" class="input" placeholder="ادخل رقم الهوية">
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn" onclick="performInquirySearch()">بحث</button>
+        </div>
+
+        <div id="inquiryResultDiv" style="margin-top:20px">
+       
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <p>&copy; <span id="year"></span> نظام تسكين - المديرية العامة للجوازات - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+
+const hrData = {
+  officers: [
+    {name:'ملازم',val:90},{name:'ملازم اول',val:72},{name:'نقيب',val:106},
+    {name:'رائد',val:68},{name:'مقدم',val:32},{name:'عقيد',val:27},
+    {name:'عميد',val:8},{name:'لواء',val:0}
+  ],
+  soldiers: [
+    {name:'جندي',val:456},{name:'جندي اول',val:379},{name:'عريف',val:512},
+    {name:'وكيل رقيب',val:430},{name:'رقيب',val:327},{name:'رقيب اول',val:853},
+    {name:'رئيس رقباء',val:186}
+  ],
+  civilians: [
+    {name:'الأولى',val:43},{name:'الثانية',val:30},{name:'الثالثة',val:0},
+    {name:'الرابعة',val:39},{name:'الخامسة',val:0},{name:'السادسة',val:21},
+    {name:'السابعة',val:23},{name:'الثامنة',val:79},{name:'التاسعة',val:43},
+    {name:'العاشرة',val:4},{name:'الحادي عشر',val:2},{name:'الثاني عشر',val:1},
+    {name:'الثالث عشر',val:0}
+  ]
+};
+
+
+const distData = {
+  shagreen: [
+    {name: 'عبدالله محمد الزاهر', rank: 'ملازم', id: '1000000001', qual: 'بكالوريوس', spec: 'علوم حاسب'},
+    {name: 'محمود احمد الرويث', rank: 'ملازم', id: '1000000002', qual: 'ثانوي', spec: ''}
+  ],
+  jobTitles: [
+    'مدير إدارة تقنية المعلومات',
+    'مدير التموين والمستودعات',
+    'رئيس مناوبة أ'
+  ],
+  admin: [
+    {job: 'مدير الإدارة / منفذ', rank: 'عقيد', name: 'محمد عبدالرزاق المنصور', id:'10000000000', qual:'ثانوي', spec:''},
+    {job: 'مدير إدارة شؤون العمليات', rank: 'عقيد', name: 'علي صالح البشري', id:'10000000006', qual:'بكالوريوس', spec:'اللغة الإنجليزية'},
+    {job: 'مدير إدارة الموارد البشرية', rank: 'رائد', name: 'احمد منصور الراجح', id:'10000000007', qual:'بكالوريوس', spec:'اللغة الإنجليزية'},
+    {job: 'مدير إدارة تقنية المعلومات', rank: 'فارغ', name: 'فارغ', id:'فارغ', qual:'', spec:''},
+    {job: 'مدير التموين والمستودعات', rank: 'فارغ', name: 'فارغ', id:'فارغ', qual:'', spec:''}
+  ],
+  shifts: [
+    {job:'مشرف نوبة أ', rank:'نقيب', name:'محمد رجب الحميد', id:'1000000003', qual:'بكالوريوس', spec:'شريعة'},
+    {job:'مشرف نوبة ب', rank:'نقيب', name:'خالد ناصر الناصر', id:'1000000004', qual:'بكالوريوس', spec:'اللغة الاسبانية'},
+    {job:'مشرف نوبة ج', rank:'نقيب', name:'احمد سفر السويلم', id:'1000000005', qual:'بكالوريوس', spec:'اللغة الفرنسية'},
+    {job:'رئيس مناوبة أ', rank:'نقيب', name:'احمد سفر السويلم', id:'1000000010', qual:'بكالوريوس', spec:'اللغة الإنجليزية'},
+    {job:'رئيس مناوبة ب', rank:'نقيب', name:'احمد سفر السويلم', id:'1000000011', qual:'بكالوريوس', spec:'اللغة الإنجليزية'},
+    {job:'رئيس مناوبة ج', rank:'نقيب', name:'احمد سفر السويلم', id:'1000000012', qual:'بكالوريوس', spec:'نظم معلومات'}
+  ]
+};
+
+
+let reportPeople = {
+  officers:[
+    {name:"سليمان أحمد",rank:"نقيب",id:"9001000001",entity:"جوازات جسر الملك فهد",status:"current"},
+    {name:"فارس محمد",rank:"رائد",id:"9001000002",entity:"جوازات مطار الملك فهد",status:"current"},
+    {name:"نواف عبدالله",rank:"ملازم أول",id:"9001000003",entity:"جوازات منفذ الرقعي",status:"current"},
+    {name:"نايف طلال",rank:"عقيد",id:"9001000009",entity:"جوازات المنطقة الشرقية",status:"current"},
+    {name:"سعد يوسف",rank:"نقيب",id:"9001000011",entity:"جوازات جسر الملك فهد",status:"current"},
+    {name:"ندى صالح",rank:"ملازم",id:"9001000015",entity:"جوازات مطار الملك فهد",status:"current"}
+  ],
+  soldiers:[
+    {name:"خالد سلمان",rank:"جندي أول",id:"9001000004",entity:"جوازات جسر الملك فهد",status:"current"},
+    {name:"عمر فيصل",rank:"عريف",id:"9001000005",entity:"جوازات مطار الملك فهد",status:"current"},
+    {name:"سامي ناصر",rank:"جندي",id:"9001000010",entity:"جوازات منفذ الرقعي",status:"current"},
+    {name:"عبدالرحمن ماجد",rank:"جندي",id:"9001000013",entity:"جوازات المنطقة الشرقية",status:"current"}
+  ],
+  employees:[
+    {name:"ماجد إبراهيم",rank:"موظف إداري",id:"9001000006",entity:"جوازات جسر الملك فهد",status:"current"},
+    {name:"سهى عبدالله",rank:"محللة نظم",id:"9001000007",entity:"جوازات مطار الملك فهد",status:"current"},
+    {name:"ريم عبدالله",rank:"موظفة استقبال",id:"9001000008",entity:"جوازات منفذ الرقعي",status:"current"},
+    {name:"لطيفة حسن",rank:"مسؤولة موارد بشرية",id:"9001000012",entity:"جوازات المنطقة الشرقية",status:"current"}
+  ]
+};
+
+
+let pieChart = null;
+let reportChart = null;
+
+
+function renderPieChart() {
+  const canvas = document.getElementById('pieCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const rankVal = document.getElementById('rankFilter') ? document.getElementById('rankFilter').value : 'all';
+  let labels = [];
+  let data = [];
+  const officersTotal = hrData.officers.reduce((sum, r) => sum + r.val, 0);
+  const soldiersTotal = hrData.soldiers.reduce((sum, r) => sum + r.val, 0);
+  const civiliansTotal = hrData.civilians.reduce((sum, r) => sum + r.val, 0);
+
+  if (rankVal === 'all') {
+    labels = ['الضباط', 'الأفراد', 'المدنيين'];
+    data = [officersTotal, soldiersTotal, civiliansTotal];
+  } else {
+    hrData.officers.forEach(r => { if (r.name === rankVal) { labels.push(r.name + ' (ضابط)'); data.push(r.val); }});
+    hrData.soldiers.forEach(r => { if (r.name === rankVal) { labels.push(r.name + ' (فرد)'); data.push(r.val); }});
+    hrData.civilians.forEach(r => { if (r.name === rankVal) { labels.push(r.name + ' (مدني)'); data.push(r.val); }});
+  }
+
+  if (pieChart) pieChart.destroy();
+  pieChart = new Chart(ctx, {
+    type: 'pie',
+    data: { labels, datasets: [{ data, backgroundColor: ['#0b6623','#2e8b3a','#6aa84f'], borderColor:'#fff', borderWidth:2 }]},
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { position: 'bottom', rtl: true, labels: { font: {size:12, family:'Amiri', weight:'bold'}, padding:10, boxWidth:15 } },
+        tooltip: {
+          rtl: true,
+          bodyFont: { size:12, family:'Amiri' },
+          callbacks: {
+            label: function(ctx) {
+              const total = ctx.dataset.data.reduce((a,b) => a+b, 0);
+              const pct = total ? ((ctx.parsed / total) * 100).toFixed(1) : 0;
+              return ' ' + ctx.label + ': ' + ctx.parsed + ' (' + pct + '%)';
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+function selectRank(rank) {
+  const rankFilter = document.getElementById('rankFilter');
+  if (rankFilter) rankFilter.value = rank;
+  renderPieChart();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+
+function toggleMenu(index) {
+  const menu = document.getElementById('menu' + index);
+  if (!menu) return;
+  const allMenus = document.querySelectorAll('.sublist');
+  allMenus.forEach((m) => { 
+    if (m !== menu && m.id !== 'menu11' && m.id !== 'menu12') {
+      m.style.display = 'none'; 
+    }
+  });
+  menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+}
+const employeesDatabase = [
+  {
+    location: 'جوازات جسر الملك فهد',
+    rank: 'نقيب',
+    firstName: 'محمد',
+    fatherName: 'أحمد',
+    lastName: 'السعيد',
+    id: '1023456789',
+    qualification: 'بكالوريوس',
+    specialization: 'إدارة أعمال',
+    previousPosition: 'مساعد رئيس نوبة'
+  },
+  {
+    location: 'جوازات مطار الملك فهد',
+    rank: 'ملازم أول',
+    firstName: 'خالد',
+    fatherName: 'عبدالله',
+    lastName: 'المطيري',
+    id: '1034567890',
+    qualification: 'بكالوريوس',
+    specialization: 'علوم حاسب',
+    previousPosition: 'ضابط صالة'
+  },
+  {
+    location: 'جوازات منفذ الرقعي',
+    rank: 'رائد',
+    firstName: 'سعد',
+    fatherName: 'محمد',
+    lastName: 'الغامدي',
+    id: '1045678901',
+    qualification: 'ماجستير',
+    specialization: 'إدارة عامة',
+    previousPosition: 'مدير إدارة'
+  },
+  {
+    location: 'جوازات المنطقة الشرقية',
+    rank: 'ملازم',
+    firstName: 'فهد',
+    fatherName: 'سعود',
+    lastName: 'القحطاني',
+    id: '1056789012',
+    qualification: 'بكالوريوس',
+    specialization: 'قانون',
+    previousPosition: 'ضابط عمليات'
+  },
+  {
+    location: 'جوازات محافظة الجبيل',
+    rank: 'عقيد',
+    firstName: 'عبدالرحمن',
+    fatherName: 'علي',
+    lastName: 'الشهري',
+    id: '1067890123',
+    qualification: 'دكتوراه',
+    specialization: 'أمن وطني',
+    previousPosition: 'رئيس مناوبة'
+  }
+];
+
+
+function openEmployeeSearch() {
+  document.getElementById('employeeSearchPopup').style.display = 'block';
+}
+
+function closeEmployeeSearch() {
+  document.getElementById('employeeSearchPopup').style.display = 'none';
+}
+
+
+function performEmployeeSearch() {
+  const location = document.getElementById('searchLocation').value;
+  const rank = document.getElementById('searchRank').value.trim();
+  const firstName = document.getElementById('searchFirstName').value.trim();
+  const fatherName = document.getElementById('searchFatherName').value.trim();
+  const lastName = document.getElementById('searchLastName').value.trim();
+  const id = document.getElementById('searchId').value.trim();
+  const qual = document.getElementById('searchQual').value.trim();
+  const spec = document.getElementById('searchSpec').value.trim();
+
+
+  const results = employeesDatabase.filter(emp => {
+    return (
+      (!location || emp.location === location) &&
+      (!rank || emp.rank.includes(rank)) &&
+      (!firstName || emp.firstName.includes(firstName)) &&
+      (!fatherName || emp.fatherName.includes(fatherName)) &&
+      (!lastName || emp.lastName.includes(lastName)) &&
+      (!id || emp.id.includes(id)) &&
+      (!qual || emp.qualification.includes(qual)) &&
+      (!spec || emp.specialization.includes(spec))
+    );
+  });
+
+  if (results.length === 0) {
+    alert('لا توجد نتائج للبحث');
+    return;
+  }
+
+
+  let tableHTML = `
+    <table style="width:100%;border-collapse:collapse">
+      <thead>
+        <tr>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">الموقع</th>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">الرتبة</th>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">الاسم الأول</th>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">اسم الأب</th>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">الاسم الأخير</th>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">رقم الهوية</th>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">المؤهل</th>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">التخصص</th>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">المسمى الوظيفي السابق</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  results.forEach(emp => {
+    tableHTML += `
+      <tr style="transition:background 0.2s" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='white'">
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.location}</td>
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.rank}</td>
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.firstName}</td>
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.fatherName}</td>
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.lastName}</td>
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.id}</td>
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.qualification}</td>
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.specialization}</td>
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.previousPosition}</td>
+      </tr>
+    `;
+  });
+
+  tableHTML += '</tbody></table>';
+
+  document.getElementById('searchResultTable').innerHTML = tableHTML;
+  closeEmployeeSearch();
+  document.getElementById('employeeResultPopup').style.display = 'block';
+}
+
+function closeEmployeeResult() {
+  document.getElementById('employeeResultPopup').style.display = 'none';
+}
+
+function viewEmployeeFile() {
+  alert('عرض الملف الكامل للموظف');
+}
+
+function openInquirySearch() {
+  document.getElementById('inquirySearchPopup').style.display = 'block';
+}
+
+function closeInquirySearch() {
+  document.getElementById('inquirySearchPopup').style.display = 'none';
+}
+
+function performInquirySearch() {
+  const name = document.getElementById('inquiryName').value.trim();
+  const rank = document.getElementById('inquiryRank').value.trim();
+  const id = document.getElementById('inquiryId').value.trim();
+
+  if (!name && !rank && !id) {
+    alert('الرجاء إدخال معيار بحث واحد على الأقل');
+    return;
+  }
+
+
+  const allEmployees = [...reportPeople.officers, ...reportPeople.soldiers, ...reportPeople.employees];
+  
+  const results = allEmployees.filter(emp => {
+    return (
+      (!name || emp.name.includes(name)) &&
+      (!rank || emp.rank.includes(rank)) &&
+      (!id || emp.id.includes(id))
+    );
+  });
+
+  const resultDiv = document.getElementById('inquiryResultDiv');
+
+  if (results.length === 0) {
+    resultDiv.innerHTML = '<p style="text-align:center;color:#c82333;font-weight:700">لا توجد نتائج</p>';
+    return;
+  }
+
+  let html = `
+    <table style="width:100%;border-collapse:collapse;margin-top:12px">
+      <thead>
+        <tr>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">الاسم</th>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">الرتبة</th>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">رقم الهوية</th>
+          <th style="background:#f1f7f2;color:#0b6623;padding:10px;border:1px solid #e0e0e0">الجهة</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  results.forEach(emp => {
+    html += `
+      <tr style="transition:background 0.2s" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='white'">
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.name}</td>
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.rank}</td>
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.id}</td>
+        <td style="padding:10px;border:1px solid #e0e0e0;text-align:center">${emp.entity}</td>
+      </tr>
+    `;
+  });
+
+  html += '</tbody></table>';
+  resultDiv.innerHTML = html;
+}
+
+function openModal(){ 
+  document.getElementById('mainPage').style.display = 'none';
+  document.getElementById('distributionPage').style.display = 'none';
+  document.getElementById('hrReportsPage').style.display = 'none';
+  document.getElementById('employeeModal').style.display = 'block';
+}
+
+function closeModal(){ 
+  document.getElementById('employeeModal').style.display = 'none';
+  showMainPage();
+}
+
+function saveEmployee(e){ 
+  e.preventDefault(); 
+  alert('تم حفظ بيانات الموظف بنجاح!'); 
+  closeModal(); 
+}
+
+
+function populateShagreen() {
+  const tbody = document.getElementById('shagreenTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  distData.shagreen.forEach((r) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="text-align:right">${r.name}</td><td>${r.rank}</td><td>${r.id}</td><td>${r.qual || ''}</td><td>${r.spec || ''}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function populateJobTitles() {
+  const tbody = document.getElementById('jobTitleListBody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  distData.jobTitles.forEach((t) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="text-align:right">${t}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function populateAdminTable(rows = distData.admin) {
+  const tbody = document.getElementById('adminTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  rows.forEach((row, idx) => {
+    const checkbox = `<input type="checkbox" data-source="admin" data-index="${idx}">`;
+    const nameCell = (row.name === 'فارغ') ? `<span class="alert-empty">فارغ</span>` : row.name;
+    const qualCell = row.qual ? row.qual : '';
+    const specCell = row.spec ? row.spec : '';
+    tbody.insertAdjacentHTML('beforeend', `<tr>
+      <td class="checkbox-right">${checkbox}</td>
+      <td style="text-align:right">${row.job}</td>
+      <td>${row.rank}</td>
+      <td style="text-align:right">${nameCell}</td>
+      <td>${row.id}</td>
+      <td>${qualCell}</td>
+      <td>${specCell}</td>
+    </tr>`);
+  });
+}
+
+function populateShiftTable(rows = distData.shifts) {
+  const tbody = document.getElementById('shiftTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  rows.forEach((row, idx) => {
+    const checkbox = `<input type="checkbox" data-source="shift" data-index="${idx}">`;
+    const nameCell = (row.name === 'فارغ') ? `<span class="alert-empty">فارغ</span>` : row.name;
+    tbody.insertAdjacentHTML('beforeend', `<tr>
+      <td class="checkbox-right">${checkbox}</td>
+      <td style="text-align:right">${row.job}</td>
+      <td>${row.rank}</td>
+      <td style="text-align:right">${nameCell}</td>
+      <td>${row.id}</td>
+      <td>${row.qual || ''}</td>
+      <td>${row.spec || ''}</td>
+    </tr>`);
+  });
+}
+
+function distFilterChanged(){
+  populateShagreen();
+  populateJobTitles();
+  populateAdminTable();
+  populateShiftTable();
+}
+
+function adminRoleChanged(){
+  const sel = document.getElementById('adminRoleSelect');
+  if (!sel) return;
+  const val = sel.value;
+  if (!val) { populateAdminTable(); return; }
+  let rows = distData.admin.filter(r => r.job === val);
+  if (rows.length === 0) rows = [{job: val, rank:'فارغ', name:'فارغ', id:'فارغ', qual:'', spec:''}];
+  populateAdminTable(rows);
+}
+
+function shiftRoleChanged(){
+  const sel = document.getElementById('shiftRoleSelect');
+  if (!sel) return;
+  const val = sel.value;
+  if (!val) { populateShiftTable(); return; }
+  let rows = distData.shifts.filter(r => r.job === val);
+  if (rows.length === 0) rows = [{job: val, rank:'فارغ', name:'فارغ', id:'فارغ', qual:'', spec:''}];
+  populateShiftTable(rows);
+}
+
+
+function openEditPopup() {
+  const selected = Array.from(document.querySelectorAll('#adminTableBody input[type="checkbox"]:checked, #shiftTableBody input[type="checkbox"]:checked'));
+  const editBody = document.getElementById('editTableBody');
+  editBody.innerHTML = '';
+  if (selected.length === 0) {
+    editBody.insertAdjacentHTML('beforeend', `<tr>
+      <td style="text-align:right">اختر</td><td>نقيب</td><td style="text-align:right">محمد رجب الحميد</td><td>165437986</td><td>بكالوريوس</td><td>قانون</td><td>مساعد رئيس نوبة</td>
+    </tr>`);
+  } else {
+    selected.forEach((chk) => {
+      const src = chk.dataset.source;
+      const idx = Number(chk.dataset.index);
+      let row;
+      if (src === 'admin') row = distData.admin[idx] || {job:'',rank:'',name:'',id:'',qual:'',spec:''};
+      else row = distData.shifts[idx] || {job:'',rank:'',name:'',id:'',qual:'',spec:''};
+      const prev = row.prev || '';
+      editBody.insertAdjacentHTML('beforeend', `<tr>
+        <td style="text-align:right">${row.job}</td>
+        <td>${row.rank}</td>
+        <td style="text-align:right">${row.name}</td>
+        <td>${row.id}</td>
+        <td>${row.qual}</td>
+        <td>${row.spec}</td>
+        <td>${prev || ''}</td>
+      </tr>`);
+    });
+  }
+  document.getElementById('editPopup').style.display = 'block';
+}
+
+function closeEditPopup() { 
+  document.getElementById('editPopup').style.display = 'none'; 
+}
+
+function onEditJobChange(){
+  const job = document.getElementById('editJobSelect').value;
+  const tbody = document.getElementById('editTableBody');
+  tbody.innerHTML = '';
+  const demo = {
+    'المسمى الوظيفي': job || 'اختر',
+    'الرتبة': 'نقيب',
+    'الاسم': 'محمد رجب الحميد',
+    'رقم الهوية': '165437986',
+    'المؤهل': 'بكالوريوس',
+    'التخصص': 'قانون',
+    'المنصب السابق': 'مساعد رئيس نوبة'
+  };
+  tbody.insertAdjacentHTML('beforeend', `<tr>
+    <td style="text-align:right">${demo['المسمى الوظيفي']}</td>
+    <td>${demo['الرتبة']}</td>
+    <td style="text-align:right">${demo['الاسم']}</td>
+    <td>${demo['رقم الهوية']}</td>
+    <td>${demo['المؤهل']}</td>
+    <td>${demo['التخصص']}</td>
+    <td>${demo['المنصب السابق']}</td>
+  </tr>`);
+}
+
+function applyEditAndClose(){ 
+  alert('تم تطبيق التعديل'); 
+  closeEditPopup(); 
+}
+
+function openAddPopup(){
+  document.getElementById('addPopup').style.display = 'block';
+  populateAddTable();
+}
+
+function closeAddPopup(){ 
+  document.getElementById('addPopup').style.display = 'none'; 
+}
+
+function populateAddTable(){
+  const source = document.getElementById('addSourceSelect') ? document.getElementById('addSourceSelect').value : '';
+  const tbody = document.getElementById('addTableBody');
+  tbody.innerHTML = '';
+  let rows = [];
+  if (source === 'admin') rows = distData.admin;
+  else if (source === 'shift') rows = distData.shifts;
+  else rows = distData.shagreen;
+  rows.forEach((r, idx) => {
+    const nameCell = r.name === 'فارغ' ? `<span class="alert-empty">فارغ</span>` : r.name;
+    tbody.insertAdjacentHTML('beforeend', `<tr>
+      <td><input type="checkbox" data-add-index="${idx}"></td>
+      <td style="text-align:right">${nameCell}</td>
+      <td>${r.rank}</td>
+      <td>${r.id}</td>
+      <td>${r.qual || ''}</td>
+      <td>${r.spec || ''}</td>
+    </tr>`);
+  });
+}
+
+document.addEventListener('change', function(e){
+  if (e.target && e.target.id === 'addSourceSelect') populateAddTable();
+});
+
+function applyAddAndClose(){
+  const checks = Array.from(document.querySelectorAll('#addTableBody input[type="checkbox"]:checked'));
+  if (checks.length === 0) { 
+    alert('يرجى اختيار موظف واحد على الأقل'); 
+    return; 
+  }
+  const idx = Number(checks[0].dataset.addIndex);
+  const src = document.getElementById('addSourceSelect').value;
+  let selected;
+  if (src === 'admin') selected = distData.admin[idx];
+  else if (src === 'shift') selected = distData.shifts[idx];
+  else selected = distData.shagreen[idx];
+  distData.admin.push({
+    job: selected.job || '—', 
+    rank: selected.rank || '—', 
+    name: selected.name || '—', 
+    id: selected.id || '—', 
+    qual: selected.qual || '', 
+    spec: selected.spec || ''
+  });
+  populateAdminTable();
+  closeAddPopup();
+}
+
+// وظائف التنقل بين الصفحات
+function showDistributionPage() {
+  document.getElementById('mainPage').style.display = 'none';
+  document.getElementById('distributionPage').style.display = 'block';
+  document.getElementById('hrReportsPage').style.display = 'none';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function showMainPage() {
+  document.getElementById('distributionPage').style.display = 'none';
+  document.getElementById('hrReportsPage').style.display = 'none';
+  document.getElementById('mainPage').style.display = 'block';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function showHRReportsPage() {
+  document.getElementById('mainPage').style.display = 'none';
+  document.getElementById('distributionPage').style.display = 'none';
+  document.getElementById('hrReportsPage').style.display = 'block';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  
+  setTimeout(() => {
+    updateReportChart();
+  }, 100);
+}
+
+
+function updateReportChart(){
+  const canvas = document.getElementById('reportPieChart');
+  if (!canvas) return;
+  
+  const ctx = canvas.getContext('2d');
+  const entitySel = document.getElementById('reportEntityFilter') ? document.getElementById('reportEntityFilter').value : 'all';
+  const rankSel = document.getElementById('reportRankFilter') ? document.getElementById('reportRankFilter').value : 'all';
+  const moveSel = document.getElementById('reportMoveFilter') ? document.getElementById('reportMoveFilter').value : 'all';
+
+  function filterArr(arr){
+    return arr.filter(p => 
+      (entitySel === 'all' || p.entity === entitySel) && 
+      (rankSel === 'all' || pType(p) === rankSel) && 
+      (moveSel === 'all' || p.status === moveSel)
+    );
+  }
+  
+  function pType(p){
+    if(reportPeople.officers.includes(p)) return "officer";
+    if(reportPeople.soldiers.includes(p)) return "soldier";
+    if(reportPeople.employees.includes(p)) return "employee";
+  }
+
+  const officersFiltered = filterArr(reportPeople.officers);
+  const soldiersFiltered = filterArr(reportPeople.soldiers);
+  const employeesFiltered = filterArr(reportPeople.employees);
+
+  const data = [officersFiltered.length, soldiersFiltered.length, employeesFiltered.length];
+
+  if(reportChart) reportChart.destroy();
+  reportChart = new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['الضباط','الأفراد','الموظفين'],
+      datasets: [{
+        data: data, 
+        backgroundColor: ['#0b6623','#2e8b3a','#6aa84f'], 
+        borderColor: '#fff',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          rtl: true,
+          labels: {
+            font: {size: 12, family: 'Amiri', weight: 'bold'},
+            padding: 10,
+            boxWidth: 15
+          }
+        },
+        tooltip: {
+          rtl: true,
+          bodyFont: { size: 12, family: 'Amiri' },
+          callbacks: {
+            label: function(ctx) {
+              const total = ctx.dataset.data.reduce((a,b) => a+b, 0);
+              const pct = total ? ((ctx.parsed / total) * 100).toFixed(1) : 0;
+              return ' ' + ctx.label + ': ' + ctx.parsed + ' (' + pct + '%)';
+            }
+          }
+        }
+      }
+    }
+  });
+
+  const entityList = document.getElementById('reportEntityList');
+  entityList.innerHTML = '';
+  
+  function renderList(title, arr){
+    if(arr.length === 0) return;
+    let html = `<div class="card" style="margin-top:12px;background:#f9fafb">
+      <h4 style="color:var(--green-700);margin:0 0 12px 0;font-size:16px;border-bottom:2px solid #e8f5e9;padding-bottom:8px">${title}</h4>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse">
+          <thead>
+            <tr>
+              <th style="background:#f1f7f2;color:#0b6623;padding:10px;text-align:center;border:1px solid #e0e0e0">الاسم</th>
+              <th style="background:#f1f7f2;color:#0b6623;padding:10px;text-align:center;border:1px solid #e0e0e0">الرتبة/الوظيفة</th>
+              <th style="background:#f1f7f2;color:#0b6623;padding:10px;text-align:center;border:1px solid #e0e0e0">الهوية</th>
+              <th style="background:#f1f7f2;color:#0b6623;padding:10px;text-align:center;border:1px solid #e0e0e0">الجهة</th>
+            </tr>
+          </thead>
+          <tbody>`;
+    arr.forEach(p => {
+      html += `<tr style="transition:background 0.2s" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='white'">
+        <td style="padding:10px;text-align:center;border:1px solid #e0e0e0">${p.name}</td>
+        <td style="padding:10px;text-align:center;border:1px solid #e0e0e0">${p.rank}</td>
+        <td style="padding:10px;text-align:center;border:1px solid #e0e0e0">${p.id}</td>
+        <td style="padding:10px;text-align:center;border:1px solid #e0e0e0">${p.entity}</td>
+      </tr>`;
+    });
+    html += '</tbody></table></div></div>';
+    entityList.innerHTML += html;
+  }
+  
+  renderList('الضباط', officersFiltered);
+  renderList('الأفراد', soldiersFiltered);
+  renderList('الموظفين', employeesFiltered);
+}
+
+
+document.getElementById('logoutBtn').addEventListener('click', function() {
+  localStorage.removeItem('userId');
+  localStorage.removeItem('nafathCode');
+  localStorage.removeItem('displayName');
+  window.location.href = 'https://www.iam.gov.sa/authservice/default.aspx'; 
+});
+
+
+const displayName = localStorage.getItem('displayName') || 'ضويحي بن وبدان السهلي';
+document.getElementById('welcomeMsg').textContent = 'مرحبًا العميد / ' + displayName;
+
+
+window.addEventListener('load', function(){
+  renderPieChart();
+  populateShagreen();
+  populateJobTitles();
+  populateAdminTable();
+  populateShiftTable();
+});
+
+
+window.onclick = function(e) {
+  if (e.target.classList && e.target.classList.contains('modal')) {
+    e.target.style.display = 'none';
+  }
+};
+
+
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+ 
+  localStorage.removeItem('userId');
+  localStorage.removeItem('nafathCode');
+  localStorage.removeItem('displayName');
+
+
+  window.location.href = 'nafath.html'; 
+});
+</script>
+</body>
+</html>

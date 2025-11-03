@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<title>نفاذ </title>
+<link rel="icon" href="https://www.moi.gov.sa/wps/wcm/connect/5c02f955-e7bd-484e-a696-a31fb20d2f68/passport_464.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet" />
+<style>
+:root{--green-700:#0b6623;--green-500:#3a7d44;--glass:rgba(255,255,255,0.95);}
+*{box-sizing:border-box;font-family:'Amiri',serif;}
+html,body{height:100%;margin:0;background:#f7fbf8}
+.navbar{position:fixed;top:0;left:0;right:0;height:60px;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.navbar img{height:40px}
+.navbar .center{font-weight:700;color:var(--green-700);font-size:20px}
+.container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.welcome-card{background:var(--glass);border-radius:14px;padding:36px 28px;max-width:520px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.welcome-title{color:var(--green-700);font-size:22px;margin-bottom:6px}
+.welcome-sub{color:#0b662322;margin-bottom:18px}
+.start-btn{display:inline-block;padding:10px 18px;font-size:18px;background:var(--green-700);color:#fff;border-radius:12px;border:none;cursor:pointer;box-shadow:0 6px 18px rgba(11,102,35,.18)}
+.login-box{position:relative;margin-top:12px;opacity:0;transform:scale(.95);transition:opacity .35s ease,transform .35s ease;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.login-box.visible{opacity:1;transform:scale(1);pointer-events:auto}
+.login-panel{background:var(--glass);padding:18px;border-radius:12px;min-width:280px;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,.16)}
+.login-panel .title{font-size:20px;color:var(--green-700);margin-bottom:10px;font-weight:700}
+.field{margin:8px 0}
+.input{width:100%;padding:10px;border-radius:8px;border:1.5px solid var(--green-500);font-size:16px}
+.small{display:flex;gap:10px;justify-content:center;margin-top:12px;display:none}
+.circle-num{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#dff3e4;color:var(--green-700);font-weight:800;font-size:24px;cursor:pointer;border:2px solid rgba(11,102,35,.08);box-shadow:0 6px 14px rgba(11,102,35,.08)}
+.circle-num.selected{background:#e8ffec;box-shadow:0 10px 22px rgba(11,102,35,.16);transform:translateY(-4px);border-color:var(--green-500)}
+.actions{margin-top:14px;display:flex;gap:10px}
+.btn-full{flex:1;padding:10px;border-radius:10px;border:none;background:var(--green-700);color:#fff;font-size:16px;cursor:pointer}
+.footer{background:#fff;padding:12px 24px;border-top:1px solid #e6e6e6;display:flex;justify-content:center;align-items:center;box-shadow:0 -2px 6px rgba(0,0,0,.05);margin-top:20px}
+.center-click{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px;pointer-events:none}
+.center-click .start-btn{pointer-events:auto}
+@media (max-width:480px){ .circle-num{width:72px;height:72px;font-size:20px} .welcome-card{padding:22px} }
+</style>
+</head>
+<body>
+<div class="navbar">
+  <img src="المديرية-العامة-للجوازات.png" alt="شعار">
+  <div class="center">تسكين</div>
+  <div style="width:40px"></div>
+</div>
+
+<div class="container">
+  <div class="welcome-card" role="region" aria-label="نافذة النفاذ">
+    <div class="welcome-title">نفاذ </div>
+    
+
+    <div style="position:relative">
+      <div class="center-click">
+        <button class="start-btn" id="startBtn"> تسجيل الدخول</button>
+      </div>
+
+      <div class="login-box" id="loginBox" aria-hidden="true">
+        <div class="login-panel" role="dialog" aria-modal="true">
+          <div class="title">نفاذ</div>
+          <div class="field">
+            <input class="input" id="nid" type="text" inputmode="numeric" placeholder="رقم الهوية " maxlength="10" />
+          </div>
+          <div class="field" id="nafathMsg" style="text-align:center;margin-top:6px;display:none">افتح تطبيق نفاذ واختر الرقم الذي يظهر لك أدناه</div>
+
+          <div class="small" id="numsArea" role="list" aria-label="أرقام التفويض"></div>
+
+          <div class="actions">
+            <button class="btn-full" id="confirmBtn">تسجيل دخول</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div style="width:100%;max-width:1200px;display:flex;justify-content:space-between;align-items:center">
+    <div style="display:flex;gap:8px;align-items:center"><img src="المديرية-العامة-للجوازات.png" alt="" style="height:28px"><span>نظام تسكين - المديرية العامة للجوازات</span></div>
+    <div>&copy; <span id="year"></span></div>
+    <div><img src="ChWai6_WMAEGeeS.png" alt="" style="height:28px"></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const startBtn=document.getElementById('startBtn');
+const loginBox=document.getElementById('loginBox');
+const body=document.body;
+const numsArea=document.getElementById('numsArea');
+const confirmBtn=document.getElementById('confirmBtn');
+const nidInput=document.getElementById('nid');
+const nafathMsg=document.getElementById('nafathMsg');
+
+function createThreeTwoDigitNumbers(){
+  numsArea.innerHTML='';
+  const arr=[];
+  while(arr.length<3){
+    const n=Math.floor(Math.random()*100);
+    const num=(n<10?'0'+n:n).toString();
+    if(!arr.includes(num)) arr.push(num);
+  }
+  arr.forEach(n=>{
+    const el=document.createElement('div');
+    el.className='circle-num';
+    el.tabIndex=0;
+    el.textContent=n;
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.circle-num').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');
+    });
+    el.addEventListener('keypress',e=>{ if(e.key==='Enter') el.click(); });
+    numsArea.appendChild(el);
+  });
+  numsArea.style.display='flex';
+  nafathMsg.style.display='block';
+}
+
+startBtn.addEventListener('click',()=>{
+  body.classList.add('blurred');
+  loginBox.classList.add('visible');
+  loginBox.setAttribute('aria-hidden','false');
+});
+
+confirmBtn.addEventListener('click',()=>{
+  const nid=nidInput.value.trim();
+  if(!/^\d{10}$/.test(nid)){
+    alert('رقم الهوية يجب أن يتكون من 10 أرقام');
+    return;
+  }
+
+  if(numsArea.children.length === 0){
+    createThreeTwoDigitNumbers();
+    return; // تظهر الدوائر فقط بعد إدخال رقم الهوية
+  }
+
+  const sel=document.querySelector('.circle-num.selected');
+  if(!sel){
+    alert('اختر الرقم الذي ظهر لك في تطبيق نفاذ');
+    return;
+  }
+
+  localStorage.setItem('userId', nid);
+  localStorage.setItem('nafathCode', sel.textContent);
+  localStorage.setItem('displayName', 'ضويحي بن وبدان السهلي');
+  window.location.href='dashboard.html';
+});
+</script>
+</body>
+</html>
